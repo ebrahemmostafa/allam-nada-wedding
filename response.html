@@ -264,6 +264,7 @@
     var attendanceInputs = document.querySelectorAll('input[name="attendance"]');
     var attendingOnlyFields = document.querySelectorAll("[data-attending-only]");
     var guestCount = document.getElementById("guest-count");
+    var storageKey = "allamNadaGuestResponses";
 
     function showToast(message) {
       var toast = document.getElementById("toast");
@@ -292,15 +293,42 @@
     });
     updateAttendanceFields();
 
+    function toGuestResponse(formData) {
+      var response = {
+        submitted_at: new Date().toISOString()
+      };
+
+      formData.forEach(function (value, key) {
+        if (key.charAt(0) !== "_") {
+          response[key] = value;
+        }
+      });
+
+      return response;
+    }
+
+    function saveGuestResponse(response) {
+      try {
+        var savedResponses = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        savedResponses.push(response);
+        localStorage.setItem(storageKey, JSON.stringify(savedResponses));
+      } catch (error) {
+        return;
+      }
+    }
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      var formData = new FormData(form);
+      var guestResponse = toGuestResponse(formData);
 
       fetch(form.action, {
         method: form.method,
-        body: new FormData(form),
+        body: formData,
         headers: { "Accept": "application/json" }
       }).then(function (response) {
         if (response.ok) {
+          saveGuestResponse(guestResponse);
           form.reset();
           updateAttendanceFields();
           success.classList.add("show");

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Allam &amp; Nada - Submitted Guest Data</title>
+<meta name="description" content="Saved guest response data for Allam and Nada's wedding." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Shadows+Into+Light&family=Quicksand:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .submissions-shell {
+    max-width: 980px;
+  }
+
+  .submissions-hero {
+    margin-bottom: 36px;
+  }
+
+  .submissions-title {
+    margin: 0;
+    color: var(--red-ink);
+    font-size: 58px;
+    line-height: 1;
+  }
+
+  .submissions-subtitle {
+    margin: 12px auto 0;
+    max-width: 560px;
+    color: rgba(168,91,122,0.86);
+    line-height: 1.6;
+  }
+
+  .stats-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    padding: 18px;
+    text-align: center;
+  }
+
+  .stat-number {
+    margin: 0;
+    color: var(--red-ink);
+    font-family: var(--font-hand);
+    font-size: 44px;
+    line-height: 1;
+  }
+
+  .stat-label {
+    margin: 6px 0 0;
+    color: rgba(168,91,122,0.76);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .submissions-toolbar {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .toolbar-actions {
+    display: grid;
+    gap: 10px;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1.5px dashed var(--red-soft);
+    color: var(--red-ink);
+  }
+
+  .btn-secondary:hover {
+    background: var(--cream-deep);
+    color: var(--red-deep);
+  }
+
+  .responses-list {
+    display: grid;
+    gap: 16px;
+  }
+
+  .guest-card {
+    padding: 20px;
+  }
+
+  .guest-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .guest-name {
+    margin: 0;
+    color: var(--red-ink);
+    font-size: 34px;
+    line-height: 1;
+  }
+
+  .guest-date {
+    margin: 6px 0 0;
+    color: rgba(168,91,122,0.72);
+    font-size: 13px;
+  }
+
+  .status-pill {
+    flex: 0 0 auto;
+    border-radius: 9999px;
+    padding: 8px 12px;
+    background: var(--cream-deep);
+    color: var(--red-deep);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .status-pill.attending {
+    background: var(--red-ink);
+    color: var(--cream);
+  }
+
+  .guest-details {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr;
+  }
+
+  .detail-item {
+    border-top: 1px dashed rgba(239,183,205,0.9);
+    padding-top: 10px;
+  }
+
+  .detail-label {
+    margin: 0;
+    color: rgba(168,91,122,0.72);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .detail-value {
+    margin: 4px 0 0;
+    color: var(--red-deep);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .empty-state {
+    padding: 32px 20px;
+    text-align: center;
+  }
+
+  .empty-state-title {
+    margin: 0;
+    color: var(--red-ink);
+    font-size: 38px;
+  }
+
+  .empty-state-text {
+    margin: 8px auto 0;
+    max-width: 430px;
+    color: rgba(168,91,122,0.82);
+    line-height: 1.6;
+  }
+
+  .submissions-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .submissions-link {
+    color: var(--red-ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .submissions-link:hover {
+    color: var(--red-deep);
+  }
+
+  @media (min-width: 720px) {
+    .submissions-title {
+      font-size: 78px;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .submissions-toolbar {
+      grid-template-columns: minmax(0, 1fr) 180px auto;
+      align-items: center;
+    }
+
+    .toolbar-actions {
+      grid-template-columns: repeat(2, auto);
+    }
+
+    .guest-details {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detail-item.span-full {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main class="container submissions-shell">
+  <section class="submissions-hero text-center pop-in">
+    <p class="font-scribble eyebrow">Guest list</p>
+    <h1 class="font-hand submissions-title">Submitted Guest Data</h1>
+    <p class="submissions-subtitle">Saved responses from the RSVP form appear here for review.</p>
+  </section>
+
+  <section>
+    <div class="stats-grid" aria-label="Response totals">
+      <div class="paper-card stat-card">
+        <p class="stat-number" id="total-responses">0</p>
+        <p class="stat-label">Responses</p>
+      </div>
+      <div class="paper-card stat-card">
+        <p class="stat-number" id="total-attending">0</p>
+        <p class="stat-label">Attending</p>
+      </div>
+      <div class="paper-card stat-card">
+        <p class="stat-number" id="total-declined">0</p>
+        <p class="stat-label">Cannot attend</p>
+      </div>
+    </div>
+
+    <div class="submissions-toolbar">
+      <input id="search-input" type="search" placeholder="Search guests" class="input" />
+      <select id="attendance-filter" class="input" aria-label="Filter by attendance">
+        <option value="all">All</option>
+        <option value="Attending">Attending</option>
+        <option value="Not attending">Cannot attend</option>
+      </select>
+      <div class="toolbar-actions">
+        <button type="button" id="export-csv" class="btn btn-secondary">Export CSV</button>
+        <button type="button" id="clear-data" class="btn btn-secondary">Clear</button>
+      </div>
+    </div>
+
+    <div id="responses-list" class="responses-list"></div>
+
+    <div class="submissions-links">
+      <a href="response.html" class="submissions-link">Add response</a>
+      <a href="index.html" class="submissions-link">Back to invitation</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function () {
+    var storageKey = "allamNadaGuestResponses";
+    var responsesList = document.getElementById("responses-list");
+    var searchInput = document.getElementById("search-input");
+    var attendanceFilter = document.getElementById("attendance-filter");
+    var exportButton = document.getElementById("export-csv");
+    var clearButton = document.getElementById("clear-data");
+
+    function readResponses() {
+      try {
+        var parsed = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value == null || value === "" ? "Not provided" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function readableDate(value) {
+      if (!value) return "Not provided";
+      var date = new Date(value);
+      if (Number.isNaN(date.getTime())) return value;
+      return date.toLocaleString();
+    }
+
+    function numberValue(value, fallback) {
+      var parsed = Number(value);
+      return Number.isFinite(parsed) ? parsed : fallback;
+    }
+
+    function field(label, value, extraClass) {
+      return [
+        '<div class="detail-item ' + (extraClass || "") + '">',
+        '<p class="detail-label">' + escapeHtml(label) + '</p>',
+        '<p class="detail-value">' + escapeHtml(value) + '</p>',
+        '</div>'
+      ].join("");
+    }
+
+    function matchesFilters(response) {
+      var filterValue = attendanceFilter.value;
+      var searchValue = searchInput.value.trim().toLowerCase();
+      var matchesAttendance = filterValue === "all" || response.attendance === filterValue;
+      var searchableText = [
+        response.guest_name,
+        response.phone,
+        response.email,
+        response.guest_of,
+        response.attendance,
+        response.other_guest_names,
+        response.notes
+      ].join(" ").toLowerCase();
+
+      return matchesAttendance && (!searchValue || searchableText.indexOf(searchValue) !== -1);
+    }
+
+    function renderStats(responses) {
+      var attendingResponses = responses.filter(function (response) {
+        return response.attendance === "Attending";
+      });
+      var totalAttending = attendingResponses.reduce(function (sum, response) {
+        return sum + numberValue(response.guest_count, 1);
+      }, 0);
+      var declined = responses.filter(function (response) {
+        return response.attendance === "Not attending";
+      }).length;
+
+      document.getElementById("total-responses").textContent = responses.length;
+      document.getElementById("total-attending").textContent = totalAttending;
+      document.getElementById("total-declined").textContent = declined;
+    }
+
+    function renderResponses() {
+      var responses = readResponses();
+      var visibleResponses = responses.filter(matchesFilters).reverse();
+      renderStats(responses);
+
+      if (!visibleResponses.length) {
+        responsesList.innerHTML = [
+          '<div class="paper-card empty-state">',
+          '<h2 class="font-hand empty-state-title">No responses yet</h2>',
+          '<p class="empty-state-text">Responses saved from this browser will appear here.</p>',
+          '</div>'
+        ].join("");
+        return;
+      }
+
+      responsesList.innerHTML = visibleResponses.map(function (response) {
+        var attending = response.attendance === "Attending";
+        var statusClass = attending ? "attending" : "";
+
+        return [
+          '<article class="paper-card guest-card">',
+          '<div class="guest-card-head">',
+          '<div>',
+          '<h2 class="font-hand guest-name">' + escapeHtml(response.guest_name) + '</h2>',
+          '<p class="guest-date">' + escapeHtml(readableDate(response.submitted_at)) + '</p>',
+          '</div>',
+          '<span class="status-pill ' + statusClass + '">' + escapeHtml(response.attendance) + '</span>',
+          '</div>',
+          '<div class="guest-details">',
+          field("Phone", response.phone),
+          field("Email", response.email),
+          field("Guest of", response.guest_of),
+          field("Guest count", attending ? response.guest_count : "0"),
+          field("Children", attending ? response.children_count : "0"),
+          field("Other guests", response.other_guest_names, "span-full"),
+          field("Notes", response.notes, "span-full"),
+          '</div>',
+          '</article>'
+        ].join("");
+      }).join("");
+    }
+
+    function exportCsv() {
+      var responses = readResponses();
+      var columns = [
+        "submitted_at",
+        "guest_name",
+        "phone",
+        "email",
+        "guest_of",
+        "attendance",
+        "guest_count",
+        "children_count",
+        "other_guest_names",
+        "notes"
+      ];
+      var rows = [columns];
+
+      responses.forEach(function (response) {
+        rows.push(columns.map(function (column) {
+          return response[column] || "";
+        }));
+      });
+
+      var csv = rows.map(function (row) {
+        return row.map(function (cell) {
+          return '"' + String(cell).replace(/"/g, '""') + '"';
+        }).join(",");
+      }).join("\n");
+
+      var link = document.createElement("a");
+      link.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+      link.download = "allam-nada-guest-responses.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    searchInput.addEventListener("input", renderResponses);
+    attendanceFilter.addEventListener("change", renderResponses);
+    exportButton.addEventListener("click", exportCsv);
+    clearButton.addEventListener("click", function () {
+      if (confirm("Clear saved guest responses from this browser?")) {
+        localStorage.removeItem(storageKey);
+        renderResponses();
+      }
+    });
+
+    renderResponses();
+  })();
+</script>
+</body>
+</html>
